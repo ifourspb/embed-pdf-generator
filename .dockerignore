@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+README.md
+.env
+.nyc_output
+coverage
+.nyc_output
+.coverage
+*.pdf
+generated_pdfs/*
+!generated_pdfs/.gitkeep
+.DS_Store
+.vscode
+.idea
+*.log

@@ -51,7 +51,7 @@ const initializeServices = async () => {
   try {
     await poolService.initialize();
     
-    // Инициализируем очередь только если она включена
+    // Initialize queue only if enabled
     if (config.queue.enabled) {
       await queueService.initialize();
     }
@@ -70,7 +70,7 @@ const gracefulShutdown = async () => {
   try {
     await poolService.cleanup();
     
-    // Очищаем очередь
+    // Clean up queue
     if (config.queue.enabled) {
       await queueService.cleanup();
     }

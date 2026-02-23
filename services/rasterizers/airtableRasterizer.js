@@ -55,7 +55,7 @@ class AirtableRasterizer extends BaseRasterizer {
       textEn.textContent = 'Dynamic table available in full version:';
       const textRu = document.createElement('div');
       textRu.style.cssText = 'font-size: 18px; font-weight: 400; opacity: 0.9; line-height: 1.4; margin-bottom: 16px;';
-      textRu.textContent = 'Здесь динамическая таблица, полная версия по ссылке:';
+      textRu.textContent = 'Dynamic table — full version available at:';
       container.appendChild(icon);
       container.appendChild(textRu);
       container.appendChild(textEn);
@@ -140,7 +140,7 @@ class AirtableRasterizer extends BaseRasterizer {
             link.href = iframeSrc;
             link.target = '_blank';
             link.style.cssText = 'font-size: 13px; color: #2d7ff9; text-decoration: none; word-break: break-all;';
-            link.textContent = 'Открыть таблицу / Open table';
+            link.textContent = 'Open table';
             footer.appendChild(link);
             wrap.appendChild(footer);
           }

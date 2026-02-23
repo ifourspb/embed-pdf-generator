@@ -77,7 +77,7 @@ class TelegramRasterizer extends BaseRasterizer {
       container.style.cssText = 'margin: 0 0 20px 0; border: 1px solid #e1e8ed; border-radius: 8px; overflow: hidden; background: #f0f4f8; padding: 24px 20px;';
       const text = document.createElement('div');
       text.style.cssText = 'font-size: 14px; color: #333; margin-bottom: 12px; font-family: system-ui, sans-serif;';
-      text.textContent = 'Пост Telegram (embed не загрузился) / Telegram post (embed not loaded)';
+      text.textContent = 'Telegram post (embed not loaded)';
       const link = document.createElement('a');
       link.href = info.directUrl;
       link.target = '_blank';
@@ -199,7 +199,7 @@ class TelegramRasterizer extends BaseRasterizer {
       await this.smartNudge(page, element);
       let buf = null;
       for (let attempt = 1; attempt <= SCREENSHOT_ATTEMPTS; attempt++) {
-        logger.info(`📸 Telegram скриншот (попытка ${attempt}/${SCREENSHOT_ATTEMPTS})`);
+        logger.info(`📸 Telegram screenshot (attempt ${attempt}/${SCREENSHOT_ATTEMPTS})`);
 
         try {
           // Wait for content to load

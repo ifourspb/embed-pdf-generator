@@ -22,7 +22,7 @@ const generatePDF = asyncHandler(async (req, res) => {
 
   const apiKey = getApiKeyFromRequest(req);
 
-  // Общие настройки PDF для обеих режимов
+  // Shared PDF options for both modes
   const pdfOptions = {
     viewport: { width: 1280, height: 900, deviceScaleFactor: 1 },
     waitExtraMs: 2000,
@@ -36,7 +36,7 @@ const generatePDF = asyncHandler(async (req, res) => {
     customCSS: customCSS
   };
 
-  // Если очередь включена, добавляем задачу в очередь
+  // If queue is enabled, add job to queue
   if (config.queue.enabled) {
     try {
       const jobData = {
@@ -66,7 +66,7 @@ const generatePDF = asyncHandler(async (req, res) => {
     }
   }
 
-  // Синхронная генерация (если очередь отключена)
+  // Synchronous generation (queue disabled or unavailable)
   logger.info(`🟡 Request - PDF generation: ${url}`);
 
   const result = await pdfRenderService.generatePDFUnified({

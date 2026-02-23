@@ -30,5 +30,5 @@ const startServer = async () => {
   }
 };
 
-// Запускаем сервер
+// Start server
 startServer(); 

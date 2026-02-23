@@ -82,7 +82,7 @@ const validateFilename = (req, res, next) => {
     return res.status(400).json({ error: 'Only PDF files are allowed' });
   }
 
-  // Проверяем, что имя файла содержит хэш в начале (формат: hash_originalname.pdf)
+  // Check that filename contains hash prefix (format: hash_originalname.pdf)
   const hashPattern = /^[a-f0-9]{64}_/;
   if (!hashPattern.test(filename)) {
     return res.status(400).json({ error: 'Invalid filename format. File must have hash prefix.' });

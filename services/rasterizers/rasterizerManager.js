@@ -12,7 +12,7 @@ class RasterizerManager {
     }
     
     this.rasterizers.push(rasterizer);
-    logger.info(`✅ Зарегистрирован растеризатор: ${rasterizer.name || rasterizer.constructor.name}`);
+    logger.info(`✅ Rasterizer registered: ${rasterizer.name || rasterizer.constructor.name}`);
   }
 
   // Remove rasterizer by name
@@ -23,7 +23,7 @@ class RasterizerManager {
     
     if (index !== -1) {
       const removed = this.rasterizers.splice(index, 1)[0];
-      logger.info(`❌ Удален растеризатор: ${removed.name || removed.constructor.name}`);
+      logger.info(`❌ Rasterizer removed: ${removed.name || removed.constructor.name}`);
       return true;
     }
     
@@ -55,27 +55,27 @@ class RasterizerManager {
       selectors = this.getAllSelectors();
     }
 
-    logger.info(`🔄 Начинаем растеризацию с ${this.rasterizers.length} растеризаторами`);
-    logger.info(`📋 Обрабатываем селекторы: ${selectors.join(', ')}`);
+    logger.info(`🔄 Starting rasterization with ${this.rasterizers.length} rasterizer(s)`);
+    logger.info(`📋 Processing selectors: ${selectors.join(', ')}`);
 
     for (const selector of selectors) {
       const elements = await page.$$(selector);
-      logger.info(`📋 Найдено ${elements.length} элементов с селектором: ${selector}`);
+      logger.info(`📋 Found ${elements.length} element(s) for selector: ${selector}`);
 
       for (const element of elements) {
         // Find suitable rasterizer
         const rasterizer = await this.findRasterizer(page, element);
         
         if (rasterizer) {
-          logger.info(`🎯 Применяем растеризатор ${rasterizer.name} к элементу`);
+          logger.info(`🎯 Applying rasterizer ${rasterizer.name} to element`);
           await rasterizer.rasterize(page, element);
         } else {
-          logger.debug(`⏭️ Пропускаем элемент - нет подходящего растеризатора`);
+          logger.debug(`⏭️ Skipping element — no matching rasterizer`);
         }
       }
     }
 
-    logger.info('✅ Растеризация завершена');
+    logger.info('✅ Rasterization complete');
   }
 
   // Find suitable rasterizer for element
@@ -86,7 +86,7 @@ class RasterizerManager {
           return rasterizer;
         }
       } catch (error) {
-        logger.warn(`Ошибка в растеризаторе ${rasterizer.name}:`, error?.message || error);
+        logger.warn(`Error in rasterizer ${rasterizer.name}:`, error?.message || error);
       }
     }
     return null;
@@ -95,7 +95,7 @@ class RasterizerManager {
   // Clear all rasterizers
   clear() {
     this.rasterizers = [];
-    logger.info('🧹 Все растеризаторы очищены');
+    logger.info('🧹 All rasterizers cleared');
   }
 }
 

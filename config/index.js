@@ -90,8 +90,8 @@ const config = {
   rasterizers: {
     texts: {
       telegram: {
-        linkText: 'Открыть пост в Telegram: {channel}/{post}',
-        altText: 'Telegram пост из канала {channel}'
+        linkText: 'Open Telegram post: {channel}/{post}',
+        altText: 'Telegram post from channel {channel}'
       },
       youtube: {
         linkText: 'YouTube Video: {videoId}',
@@ -110,7 +110,7 @@ const config = {
       header: process.env.API_KEY_HEADER || 'X-API-Key',
       value: process.env.API_KEY_VALUE || null
     },
-    // Список путей, которые не требуют авторизации
+    // Paths that do not require authentication
     publicPaths: [
       '/api/health'
     ]

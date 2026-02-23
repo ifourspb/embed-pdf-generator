@@ -25,22 +25,22 @@ const pdfTest = () => {
 function makeRequest(data, testName, authConfig) {
   console.log(`\n🧪 Test: ${testName}`);
   
-  // Настройка сервера - раскомментируйте нужный вариант
+  // Server config — uncomment the one you need
   const serverConfig = {
-    // Локальный сервер (HTTP)
+    // Local server (HTTP)
     local: {
       hostname: '127.0.0.1',
       port: 8000
     },
-    // Удаленный сервер (HTTPS)
+    // Remote server (HTTPS)
     remote: {
       hostname: 'domain.com',
       port: 443
     }
   };
   
-  // Выбираем конфигурацию сервера
-  const useLocal = true; // Измените на false для удаленного сервера
+  // Select server config
+  const useLocal = true; // Change to false for remote server
   const selectedConfig = useLocal ? serverConfig.local : serverConfig.remote;
   
   const options = {
@@ -61,7 +61,7 @@ function makeRequest(data, testName, authConfig) {
     console.log(`🔐 Authorization: ${authConfig.apiKeyHeader}: ${authConfig.apiKey.substring(0, 8)}...`);
   }
 
-  // Автоматически выбираем HTTP или HTTPS модуль в зависимости от хоста и порта
+  // Automatically select HTTP or HTTPS module based on host and port
   const isLocalhost = options.hostname === '127.0.0.1' || options.hostname === 'localhost';
   const isHttpsPort = options.port === 443;
   const useHttps = !isLocalhost || isHttpsPort;

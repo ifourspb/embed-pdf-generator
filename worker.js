@@ -3,7 +3,7 @@ const logger = require('./utils/logger');
 const config = require('./config');
 
 /**
- * Отдельный процесс-воркер для обработки задач очереди
+ * Separate worker process for handling queue jobs
  */
 class QueueWorker {
   constructor() {
@@ -14,20 +14,20 @@ class QueueWorker {
     try {
       logger.info('🚀 Starting queue worker...');
       
-      // Инициализируем только очередь (без веб-сервера)
+      // Initialize queue only (no web server)
       await queueService.initialize();
       
-      // Регистрируем обработчик задач
+      // Register job handler
       queueService.registerWorker();
       
       this.isRunning = true;
       logger.info('✅ Queue worker started successfully');
       
-      // Обработка сигналов завершения
+      // Handle termination signals
       process.on('SIGTERM', () => this.shutdown('SIGTERM'));
       process.on('SIGINT', () => this.shutdown('SIGINT'));
       
-      // Держим процесс живым
+      // Keep process alive
       this.keepAlive();
       
     } catch (error) {
@@ -80,7 +80,7 @@ class QueueWorker {
   }
 
   keepAlive() {
-    // Простой способ держать процесс живым
+    // Simple way to keep the process alive
     setInterval(() => {
       if (!this.isRunning) {
         process.exit(0);
@@ -89,6 +89,6 @@ class QueueWorker {
   }
 }
 
-// Запускаем воркер
+// Start worker
 const worker = new QueueWorker();
 worker.start();

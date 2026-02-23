@@ -2,23 +2,23 @@ const crypto = require('crypto');
 const config = require('../config');
 
 /**
- * Генерирует хэш от API ключа для использования в имени файла
- * @param {string} apiKey - API ключ
- * @returns {string} - Полный хэш
+ * Generates a hash from the API key for use in filenames
+ * @param {string} apiKey - API key
+ * @returns {string} - Full hash
  */
 function generateApiKeyHash(apiKey) {
   if (!apiKey) {
-    return 'public'; // Для публичных файлов, когда авторизация отключена
+    return 'public'; // For public files when auth is disabled
   }
   
   const hash = crypto.createHash('sha256').update(apiKey).digest('hex');
-  return hash; // Возвращаем полный хэш
+  return hash; // Return full hash
 }
 
 /**
- * Извлекает хэш из имени файла
- * @param {string} filename - Имя файла
- * @returns {string|null} - Хэш или null если не найден
+ * Extracts hash from filename
+ * @param {string} filename - Filename
+ * @returns {string|null} - Hash or null if not found
  */
 function extractHashFromFilename(filename) {
   const match = filename.match(/^([a-f0-9]{64})_(.+)$/);
@@ -26,9 +26,9 @@ function extractHashFromFilename(filename) {
 }
 
 /**
- * Извлекает оригинальное имя файла без хэша
- * @param {string} filename - Имя файла с хэшем
- * @returns {string} - Оригинальное имя файла
+ * Extracts original filename without hash prefix
+ * @param {string} filename - Filename with hash prefix
+ * @returns {string} - Original filename
  */
 function extractOriginalFilename(filename) {
   const match = filename.match(/^([a-f0-9]{64})_(.+)$/);
@@ -36,13 +36,13 @@ function extractOriginalFilename(filename) {
 }
 
 /**
- * Проверяет, имеет ли пользователь доступ к файлу
- * @param {string} filename - Имя файла
- * @param {string} userApiKey - API ключ пользователя
- * @returns {boolean} - true если доступ разрешен
+ * Checks whether the user has access to a file
+ * @param {string} filename - Filename
+ * @param {string} userApiKey - User's API key
+ * @returns {boolean} - true if access is allowed
  */
 function hasFileAccess(filename, userApiKey) {
-  // Если авторизация отключена, доступ ко всем файлам
+  // If auth is disabled, allow access to all files
   if (!config.auth.enabled) {
     return true;
   }
@@ -50,7 +50,7 @@ function hasFileAccess(filename, userApiKey) {
   const fileHash = extractHashFromFilename(filename);
   const userHash = generateApiKeyHash(userApiKey);
   
-  // Если в файле нет хэша, это старый файл - доступ запрещен
+  // If file has no hash, it's a legacy file — deny access
   if (!fileHash) {
     return false;
   }
@@ -59,10 +59,10 @@ function hasFileAccess(filename, userApiKey) {
 }
 
 /**
- * Создает имя файла с хэшем API ключа
- * @param {string} originalFilename - Оригинальное имя файла
- * @param {string} apiKey - API ключ
- * @returns {string} - Имя файла с хэшем
+ * Creates a filename prefixed with the API key hash
+ * @param {string} originalFilename - Original filename
+ * @param {string} apiKey - API key
+ * @returns {string} - Filename with hash prefix
  */
 function createHashedFilename(originalFilename, apiKey) {
   const hash = generateApiKeyHash(apiKey);

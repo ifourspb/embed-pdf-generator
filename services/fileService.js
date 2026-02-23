@@ -10,7 +10,7 @@ class FileService {
       await fs.access(outputDir);
     } catch {
       await fs.mkdir(outputDir, { recursive: true });
-      logger.info(`📁 Создана директория: ${outputDir}`);
+      logger.info(`📁 Directory created: ${outputDir}`);
     }
   }
 
@@ -24,7 +24,7 @@ class FileService {
       baseFilename = `page_${Date.now()}_${uuidv4().slice(0, 8)}.pdf`;
     }
     
-    // Если есть API ключ, добавляем хэш в начало имени файла
+    // Prefix filename with API key hash if key is present
     return createHashedFilename(baseFilename, apiKey);
   }
 
@@ -53,7 +53,7 @@ class FileService {
     try {
       return await fs.stat(filepath);
     } catch (error) {
-      logger.error(`Ошибка получения статистики файла ${filepath}:`, error);
+      logger.error(`Error getting file stats for ${filepath}:`, error);
       throw error;
     }
   }
@@ -69,12 +69,12 @@ class FileService {
             const filepath = this.getFilePath(file, outputDir);
             const stats = await this.getFileStats(filepath);
             
-            // Извлекаем оригинальное имя файла
+            // Extract original filename
             const originalFilename = extractOriginalFilename(file);
             
             return {
-              filename: file, // Полное имя с хэшем
-              original_filename: originalFilename, // Оригинальное имя без хэша
+              filename: file, // Full name with hash prefix
+              original_filename: originalFilename, // Original name without hash prefix
               size_bytes: stats.size,
               created: stats.ctime.toISOString(),
               modified: stats.mtime.toISOString(),
@@ -85,7 +85,7 @@ class FileService {
 
       return fileDetails.sort((a, b) => new Date(b.created) - new Date(a.created));
     } catch (error) {
-      logger.error('Ошибка получения списка файлов:', error);
+      logger.error('Error listing files:', error);
       throw error;
     }
   }
@@ -111,7 +111,7 @@ class FileService {
       let errorCount = 0;
       
       for (const file of files) {
-        // Пропускаем директории и не-PDF файлы
+        // Skip directories and non-PDF files
         if (!file.endsWith('.pdf')) {
           continue;
         }
@@ -121,7 +121,7 @@ class FileService {
         try {
           const stats = await this.getFileStats(filepath);
           
-          // Проверяем время создания файла
+          // Check file creation time
           if (stats.ctime < cutoffDate) {
             await fs.unlink(filepath);
             deletedCount++;

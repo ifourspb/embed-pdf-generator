@@ -2,15 +2,15 @@ const config = require('../config');
 const logger = require('../utils/logger');
 
 /**
- * Получает API ключ из запроса (заголовки или query параметры)
- * @param {Object} req - Объект запроса
- * @returns {string|null} - API ключ или null
+ * Extracts API key from request (headers or query params)
+ * @param {Object} req - Request object
+ * @returns {string|null} - API key or null
  */
 const getApiKeyFromRequest = (req) => {
-  // Сначала проверяем заголовки
+  // Check headers first
   let apiKey = req.headers[config.auth.apiKey.header.toLowerCase()];
   
-  // Если не найден в заголовках, ищем в query параметрах (для GET запросов)
+  // Fall back to query params for GET requests
   if (!apiKey && req.method === 'GET' && req.query) {
     apiKey = req.query[config.auth.apiKey.header.toLowerCase()] || req.query.apikey;
   }
@@ -19,14 +19,14 @@ const getApiKeyFromRequest = (req) => {
 };
 
 /**
- * Middleware для проверки API Key авторизации
+ * Middleware for API key authentication
  */
 const authMiddleware = (req, res, next) => {
   if (!config.auth.enabled) {
     return next();
   }
 
-  // Проверяем, является ли путь публичным
+  // Check if path is public
   const isPublicPath = config.auth.publicPaths.some(path => 
     req.path === path
   );
@@ -35,7 +35,7 @@ const authMiddleware = (req, res, next) => {
     return next();
   }
 
-  // Получаем API Key из запроса
+  // Get API key from request
   const apiKey = getApiKeyFromRequest(req);
   
   if (!apiKey) {

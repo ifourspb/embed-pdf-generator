@@ -26,7 +26,7 @@ class QueueService {
         port: process.env.REDIS_PORT || 6379,
         password: process.env.REDIS_PASSWORD || undefined,
         db: process.env.REDIS_DB || 0,
-        connectTimeout: 10000,  // 10 секунд на подключение
+        connectTimeout: 10000,  // 10 seconds connection timeout
         lazyConnect: false
       };
 
@@ -56,7 +56,7 @@ class QueueService {
         }
       });
 
-      // События очереди
+      // Queue events
       this.pdfQueue.on('completed', (job, result) => {
         logger.info(`✅ PDF job completed: ${job.id}`, {
           filename: result.filename,
@@ -64,7 +64,7 @@ class QueueService {
         });
       });
 
-      // Добавляем обработчики событий для отладки
+      // Debug event handlers
       this.pdfQueue.on('error', (error) => {
         logger.error('❌ Queue error:', error);
       });
@@ -85,7 +85,7 @@ class QueueService {
 
 
 
-      // Тестируем подключение к Redis (теперь безопасно для всех процессов)
+      // Test Redis connection (safe to call from any process)
       await this.testRedisConnection();
 
       this.isInitialized = true;
@@ -98,25 +98,25 @@ class QueueService {
 
   async testRedisConnection() {
     try {
-      // Тестируем подключение к Redis без добавления задач
-      // Используем внутренний Redis клиент очереди
+      // Test Redis connection without adding jobs
+      // Use the queue's internal Redis client
       const redisClient = this.pdfQueue.client;
 
-      // Простой ping тест
+      // Simple ping test
       await redisClient.ping();
 
-      // Проверяем, что можем записать и прочитать данные
+      // Verify read/write works
       const testKey = 'queue-test-connection';
       const testValue = Date.now().toString();
 
-      await redisClient.set(testKey, testValue, 'EX', 10); // TTL 10 секунд
+      await redisClient.set(testKey, testValue, 'EX', 10); // TTL 10 seconds
       const retrievedValue = await redisClient.get(testKey);
 
       if (retrievedValue !== testValue) {
         throw new Error('Redis read/write test failed');
       }
 
-      // Очищаем тестовый ключ
+      // Clean up test key
       await redisClient.del(testKey);
 
       logger.info('✅ Redis connection test successful');
@@ -127,7 +127,7 @@ class QueueService {
   }
 
   /**
-   * Регистрирует обработчик задач (вызывается только в воркер процессе)
+   * Registers the job handler (called only in the worker process)
    */
   registerWorker() {
     if (!this.isInitialized || !this.pdfQueue) {
@@ -137,7 +137,7 @@ class QueueService {
 
     logger.info(`🔄 Registering worker with concurrency: ${config.queue.concurrency || 2}`);
 
-    // Обработчик задач - запускаем с ограниченной параллельностью
+    // Job handler — run with limited concurrency
     this.pdfQueue.process('generate-pdf', config.queue.concurrency || 2, async (job) => {
       logger.info(`🎯 Worker received job: ${job.id}`);
       try {
@@ -157,7 +157,7 @@ class QueueService {
 
       logger.info(`🔄 Processing PDF job: ${job.id}`, { url, filename });
 
-      // Обновляем прогресс
+      // Update progress
       await job.progress(10);
 
       // Use PDF options directly from jobData
@@ -197,7 +197,7 @@ class QueueService {
     }
 
     try {
-      // Добавляем таймаут для операции добавления в очередь
+      // Add timeout for the queue add operation
       const job = await Promise.race([
         this.pdfQueue.add('generate-pdf', data, {
           priority: data.priority || 0,
